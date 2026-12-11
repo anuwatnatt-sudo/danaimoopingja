@@ -24,8 +24,7 @@ body{font-family:'Kanit',sans-serif;background:var(--brand-bg);color:#222}
 <nav class="navbar navbar-expand-lg navbar-dark bg-brand-dark sticky-top shadow">
 <div class="container">
 <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
-    <!-- เรียกไฟล์ danai-logo.png.jpg โดยตรง -->
-    <img src="danai-logo.png.jpg" onerror="this.onerror=null; this.src='https://github.com/anuwatnatt-sudo/danaimoopingja/blob/main/danai-logo.png.jpg';" class="logo-img me-2" alt="DANAI Logo">
+    <img src="danai-logo.png.jpg" onerror="this.onerror=null; this.src='danai-logo.jpg';" class="logo-img me-2" alt="DANAI Logo">
     <span>DANAI <span class="text-brand-red">หมูปิ้ง</span></span>
 </a>
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
@@ -41,7 +40,7 @@ body{font-family:'Kanit',sans-serif;background:var(--brand-bg);color:#222}
 <div class="container">
 <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-2">Chat-to-Pack System</span>
 <h1 class="fw-bold mb-2">DANAI หมูปิ้งพรีออเดอร์</h1>
-<p class="small opacity-90 mb-3">สั่งล่วงหน้า แยกส่งตามสำนักงาน/แผนก ย่างสดใหม่ ไม่ต้องยืนรอคิว!</p>
+<p class="small opacity-90 mb-3">สั่งล่วงหน้า แยกส่งตามบ้าน/สำนักงาน ย่างสดใหม่ ไม่ต้องยืนรอคิว!</p>
 <a href="#order-section" class="btn btn-brand btn-lg px-4 py-2 rounded-pill shadow"><i class="bi bi-cart-plus me-1"></i>สั่งอาหารล่วงหน้า</a>
 </div></section>
 
@@ -60,25 +59,39 @@ body{font-family:'Kanit',sans-serif;background:var(--brand-bg);color:#222}
 </div>
 <form id="preorderForm">
 <div class="row g-2">
-<div class="col-md-6"><label class="fw-bold small">ชื่อผู้สั่ง/ผู้รับ</label><input type="text" class="form-control" id="custName" placeholder="เช่น พี่เมย์ / คุณโอ" required></div>
+<div class="col-md-6"><label class="fw-bold small">ชื่อผู้สั่ง / ผู้รับ</label><input type="text" class="form-control" id="custName" placeholder="เช่น พี่เมย์ / คุณโอ" required></div>
 <div class="col-md-6"><label class="fw-bold small">เบอร์โทรศัพท์</label><input type="tel" class="form-control" id="custPhone" placeholder="08X-XXX-XXXX" required></div>
 
-<div class="col-4"><label class="fw-bold small">หมูปิ้ง (10.-)</label><input type="number" class="form-control qty-input" id="qtyPork" min="0" value="0"></div>
-<div class="col-4"><label class="fw-bold small">ข้าวเหนียว (10.-)</label><input type="number" class="form-control qty-input" id="qtyRice" min="0" value="0"></div>
-<div class="col-4"><label class="fw-bold small">ชุดรวม (50.-)</label><input type="number" class="form-control qty-input" id="qtySet" min="0" value="0"></div>
+<div class="col-4"><label class="fw-bold small">หมูปิ้ง (10.-)</label><input type="number" class="form-control qty-input" id="qtyPork" min="0" placeholder="0"></div>
+<div class="col-4"><label class="fw-bold small">ข้าวเหนียว (10.-)</label><input type="number" class="form-control qty-input" id="qtyRice" min="0" placeholder="0"></div>
+<div class="col-4"><label class="fw-bold small">ชุดรวม (50.-)</label><input type="number" class="form-control qty-input" id="qtySet" min="0" placeholder="0"></div>
 
-<div class="col-md-6"><label class="fw-bold small text-danger">เวลานัดรับ (เริ่ม 08:00)</label><input type="time" class="form-control" id="pickupTime" min="08:00" value="08:00" required></div>
+<div class="col-md-6"><label class="fw-bold small text-danger">เวลานัดรับ (เริ่ม 08:00)</label><input type="time" class="form-control" id="pickupTime" value="08:00" required></div>
 <div class="col-md-6"><label class="fw-bold small">จุดรับสินค้า</label>
 <select class="form-select" id="officeLocation">
+<option value="จัดส่งตามที่อยู่ (หมู่บ้าน / บ้านเลขที่)">จัดส่งตามที่อยู่ (หมู่บ้าน / บ้านเลขที่)</option>
 <option value="สำนักงาน 1">สำนักงาน 1</option>
 <option value="สำนักงาน 2">สำนักงาน 2</option>
 <option value="สำนักงาน 3">สำนักงาน 3</option>
-<option value="มารับเองที่ร้าน (LP Mansion พหล 44)">มารับเองที่หน้าร้าน (LP Mansion พหล 44)</option>
+<option value="มารับเองที่หน้าร้าน (LP Mansion พหล 44)">มารับเองที่หน้าร้าน (LP Mansion พหล 44)</option>
 </select></div>
-<div class="col-12"><label class="fw-bold small">รายละเอียดจัดชุดแยกถุง</label><textarea class="form-control" id="note" rows="2" placeholder="เช่น พี่เมย์ หมู 5 เหนียว 1"></textarea></div>
+
+<div class="col-12">
+    <label class="fw-bold small">ที่อยู่จัดส่ง <span class="text-muted fw-normal">(บ้านเลขที่ / ซอย / อาคาร / จุดสังเกต)</span></label>
+    <input type="text" class="form-control" id="custAddress" placeholder="เช่น บ้านเลขที่ 99/12 ซอย 3 หรือ ชื่ออาคาร/ชั้น">
+</div>
+
+<div class="col-12">
+    <label class="fw-bold small">รายละเอียดจัดชุดแยกถุง <span class="text-success fw-normal">(วางรายการหลายชุดได้ ระบบรวมยอดให้อัตโนมัติ)</span></label>
+    <textarea class="form-control" id="note" rows="4" placeholder="เช่น&#10;พี่โอ หมู 3 เหนียว 1 //&#10;พี่กบ หมู 5 เหนียว 1 2 ชุด //"></textarea>
+</div>
 
 <div class="col-12 bg-light p-2 rounded d-flex justify-content-between align-items-center my-2 border">
-<span class="fw-bold">ราคารวม:</span><span class="fs-4 fw-bold text-brand-red"><span id="totalPrice">0</span> บาท</span>
+<div>
+    <span class="fw-bold">ราคารวม:</span>
+    <small id="calcSource" class="text-success d-block fw-bold" style="font-size: 12px;"></small>
+</div>
+<span class="fs-4 fw-bold text-brand-red"><span id="totalPrice">0</span> บาท</span>
 </div>
 
 <div class="col-12">
@@ -111,82 +124,159 @@ body{font-family:'Kanit',sans-serif;background:var(--brand-bg);color:#222}
 <script>
 const LINE_ID = '@958qxlao';
 
+function parseNoteItems(noteText) {
+    let notePork = 0, noteRice = 0, noteSet = 0;
+    if (!noteText || noteText.trim() === '') {
+        return { notePork, noteRice, noteSet };
+    }
+
+    // แยกรายการแต่ละคนด้วยขึ้นบรรทัดใหม่ หรือเครื่องหมาย //
+    const segments = noteText.split(/\r?\n|\/\/+/);
+    segments.forEach(rawSeg => {
+        const seg = rawSeg.trim();
+        if (!seg) return;
+
+        let linePork = 0, lineRice = 0, lineSet = 0;
+
+        const porkMatches = seg.match(/(?:หมูปิ้ง|หมู)\s*[:=-]?\s*(\d+)/g) || [];
+        porkMatches.forEach(m => {
+            const num = m.match(/(\d+)/);
+            if (num) linePork += parseInt(num[1]) || 0;
+        });
+
+        const riceMatches = seg.match(/(?:ข้าวเหนียว|เหนียว)\s*[:=-]?\s*(\d+)/g) || [];
+        riceMatches.forEach(m => {
+            const num = m.match(/(\d+)/);
+            if (num) lineRice += parseInt(num[1]) || 0;
+        });
+
+        const comboMatches = seg.match(/(?:ชุดรวม)\s*[:=-]?\s*(\d+)/g) || [];
+        comboMatches.forEach(m => {
+            const num = m.match(/(\d+)/);
+            if (num) lineSet += parseInt(num[1]) || 0;
+        });
+
+        // ตรวจสอบตัวคูณท้ายรายการ เช่น "หมู 5 เหนียว 1 2 ชุด" หรือ "x2"
+        let multiplier = 1;
+        if (linePork > 0 || lineRice > 0) {
+            const multMatch = seg.match(/(?:(\d+)\s*ชุด(?!รวม)|[xX*×]\s*(\d+))/);
+            if (multMatch) {
+                const mVal = parseInt(multMatch[1] || multMatch[2]) || 1;
+                if (mVal > 1) multiplier = mVal;
+            }
+        } else if (lineSet === 0) {
+            // กรณีไม่ได้ระบุหมู/เหนียว แต่สั่งเป็นชุดรวม เช่น "ชุด 2" หรือ "2 ชุด"
+            const setOnly = seg.match(/(?:ชุด\s*[:=-]?\s*(\d+)|(\d+)\s*ชุด)/);
+            if (setOnly) {
+                lineSet += parseInt(setOnly[1] || setOnly[2]) || 0;
+            }
+        }
+
+        notePork += linePork * multiplier;
+        noteRice += lineRice * multiplier;
+        noteSet += lineSet;
+    });
+
+    return { notePork, noteRice, noteSet };
+}
+
 function calcTotal() {
     const p = Math.max(0, parseInt(document.getElementById('qtyPork').value) || 0);
     const r = Math.max(0, parseInt(document.getElementById('qtyRice').value) || 0);
     const s = Math.max(0, parseInt(document.getElementById('qtySet').value) || 0);
-    const total = (p * 10) + (r * 10) + (s * 50);
+
+    const noteEl = document.getElementById('note');
+    const noteText = noteEl ? noteEl.value : '';
+    const { notePork, noteRice, noteSet } = parseNoteItems(noteText);
+
+    const totalPork = p + notePork;
+    const totalRice = r + noteRice;
+    const totalSet = s + noteSet;
+    const total = (totalPork * 10) + (totalRice * 10) + (totalSet * 50);
+
+    const sourceLabel = document.getElementById('calcSource');
+    if (sourceLabel) {
+        if (total > 0 && (notePork > 0 || noteRice > 0 || noteSet > 0)) {
+            let parts = [];
+            if (totalPork > 0) parts.push(`หมู ${totalPork} ไม้`);
+            if (totalRice > 0) parts.push(`เหนียว ${totalRice} ห่อ`);
+            if (totalSet > 0) parts.push(`ชุดรวม ${totalSet} ชุด`);
+            sourceLabel.innerText = `สรุปรวม: ${parts.join(' / ')}`;
+        } else {
+            sourceLabel.innerText = '';
+        }
+    }
+
     document.getElementById('totalPrice').innerText = total.toLocaleString();
-    return total;
+    return { total, totalPork, totalRice, totalSet, notePork, noteRice, noteSet };
 }
 
 document.addEventListener('DOMContentLoaded', function() {
     calcTotal();
-    const inputs = document.querySelectorAll('.qty-input');
-    inputs.forEach(input => {
+    document.querySelectorAll('.qty-input').forEach(input => {
         input.addEventListener('input', calcTotal);
         input.addEventListener('change', calcTotal);
         input.addEventListener('keyup', calcTotal);
     });
+    const noteEl = document.getElementById('note');
+    if (noteEl) {
+        noteEl.addEventListener('input', calcTotal);
+        noteEl.addEventListener('change', calcTotal);
+        noteEl.addEventListener('keyup', calcTotal);
+        noteEl.addEventListener('compositionend', calcTotal);
+        noteEl.addEventListener('blur', calcTotal);
+    }
 });
 
-function copyToClipboard(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-    } else {
-        return Promise.resolve(fallbackCopy(text));
-    }
-}
-
 function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.left = '0';
-    ta.style.top = '0';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    let res = false;
     try {
-        res = document.execCommand('copy');
-    } catch(e) {
-        res = false;
-    }
-    document.body.removeChild(ta);
-    return res;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '0';
+        ta.style.top = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+    } catch (e) {}
 }
 
 document.getElementById('preorderForm').addEventListener('submit', function(e) {
     e.preventDefault();
 
-    const totalVal = calcTotal();
-    if (totalVal <= 0) {
-        alert('กรุณาเลือกรายการหมูปิ้งหรือข้าวเหนียวอย่างน้อย 1 รายการครับ');
+    const summary = calcTotal();
+    const totalVal = summary.total;
+    const n = document.getElementById('custName').value.trim();
+    const p = document.getElementById('custPhone').value.trim();
+    const tm = document.getElementById('pickupTime').value;
+    const lc = document.getElementById('officeLocation').value;
+    const addr = document.getElementById('custAddress').value.trim();
+    const rawNote = document.getElementById('note').value.trim();
+
+    if (totalVal <= 0 && rawNote === '') {
+        alert('กรุณาเลือกรายการอาหาร หรือวางรายละเอียดจัดชุดแยกถุงครับ');
         return;
     }
 
-    const n = document.getElementById('custName').value.trim();
-    const p = document.getElementById('custPhone').value.trim();
-    const pk = parseInt(document.getElementById('qtyPork').value) || 0;
-    const rc = parseInt(document.getElementById('qtyRice').value) || 0;
-    const st = parseInt(document.getElementById('qtySet').value) || 0;
-    const tm = document.getElementById('pickupTime').value;
-    const lc = document.getElementById('officeLocation').value;
-    const nt = document.getElementById('note').value.trim() || '-';
+    let txt = `🍡 สั่งซื้อ DANAI หมูปิ้ง (Pre-Order)\n-------------------------\n👤 ผู้สั่ง: ${n}\n📞 เบอร์โทร: ${p}\n`;
+    if (addr !== '') txt += `🏠 ที่อยู่จัดส่ง: ${addr}\n`;
+    txt += `\n📦 สรุปจำนวนรวมทั้งหมด:\n`;
 
-    let txt = `🍡 *สั่งซื้อ DANAI หมูปิ้ง (Pre-Order)*\n-------------------------\n👤 *ผู้สั่ง:* ${n}\n📞 *เบอร์โทร:* ${p}\n\n📦 *รายการสั่งซื้อ:*\n`;
-    if (pk > 0) txt += `- หมูปิ้ง: ${pk} ไม้\n`;
-    if (rc > 0) txt += `- ข้าวเหนียว: ${rc} ห่อ\n`;
-    if (st > 0) txt += `- ชุดรวม: ${st} ชุด\n`;
-    txt += `\n⏰ *เวลานัดรับ:* ${tm} น.\n📍 *จุดส่ง:* ${lc}\n📝 *การจัดถุง:* ${nt}\n-------------------------\n💰 *ราคารวม:* ${totalVal.toLocaleString()} บาท`;
+    if (summary.totalPork > 0) txt += `- หมูปิ้ง: ${summary.totalPork} ไม้\n`;
+    if (summary.totalRice > 0) txt += `- ข้าวเหนียว: ${summary.totalRice} ห่อ\n`;
+    if (summary.totalSet > 0) txt += `- ชุดรวม: ${summary.totalSet} ชุด\n`;
+    if (totalVal <= 0) {
+        txt += `- (ดูรายละเอียดตามรายการแยกถุงด้านล่าง)\n`;
+    }
 
-    copyToClipboard(txt).then(() => {
-        window.location.href = `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(txt)}`;
-    }).catch(() => {
-        window.location.href = `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(txt)}`;
-    });
+    txt += `\n⏰ เวลานัดรับ: ${tm} น.\n📍 จุดส่ง: ${lc}\n📝 รายละเอียดจัดชุดแยกถุง:\n${rawNote || '-'}\n-------------------------\n`;
+    txt += totalVal > 0 ? `💰 ราคารวม: ${totalVal.toLocaleString()} บาท` : `💰 ราคารวม: รอร้านสรุปยอดตามรายการแยกถุง`;
+
+    fallbackCopy(txt);
+    window.location.href = `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(txt)}`;
 });
 </script>
 </body>
