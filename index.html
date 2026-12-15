@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DANAI หมูปิ้ง - ระบบสั่งซื้อล่วงหน้า</title>
+<title>DANAI หมูปิ้ง - ระบบสั่งซื้อล่วงหน้า & เช็กสถานะจัดส่ง</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,9 @@ body{font-family:'Kanit',sans-serif;background:var(--brand-bg);color:#222}
 .hero-banner{background:linear-gradient(rgba(18,18,18,.85),rgba(18,18,18,.85)),url('S__32710674.jpg') center/cover;padding:50px 20px;border-bottom:4px solid var(--brand-red)}
 .card-menu{border:none;border-radius:16px;box-shadow:0 5px 15px rgba(0,0,0,.06);background:#fff}.card-menu img{height:180px;object-fit:cover}
 .order-card{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);border:2px solid #ffefe8}
+.status-card{background:#fff;border-radius:20px;box-shadow:0 8px 25px rgba(0,0,0,.06);border:2px solid #e8f5e9}
 .logo-img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-red)}
+.loc-item{background:#f8f9fa;border-radius:12px;padding:10px 14px;border-left:4px solid #198754}
 </style>
 </head>
 <body>
@@ -32,6 +34,7 @@ body{font-family:'Kanit',sans-serif;background:var(--brand-bg);color:#222}
 <ul class="navbar-nav ms-auto align-items-lg-center">
 <li class="nav-item"><a class="nav-link" href="#menu-section">เมนู</a></li>
 <li class="nav-item"><a class="nav-link text-warning fw-bold" href="#order-section">สั่งซื้อล่วงหน้า</a></li>
+<li class="nav-item"><a class="nav-link text-info fw-bold" href="#status-section">เช็กสถานะจัดส่ง</a></li>
 <li class="nav-item"><a class="nav-link" href="#contact-section">ติดต่อร้าน</a></li>
 <li class="nav-item ms-lg-2"><a class="btn btn-brand rounded-pill px-3 fw-bold" href="tel:0643578342"><i class="bi bi-telephone-fill me-1"></i>064-357-8342</a></li>
 </ul></div></div></nav>
@@ -41,7 +44,10 @@ body{font-family:'Kanit',sans-serif;background:var(--brand-bg);color:#222}
 <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-2">Chat-to-Pack System</span>
 <h1 class="fw-bold mb-2">DANAI หมูปิ้งพรีออเดอร์</h1>
 <p class="small opacity-90 mb-3">สั่งล่วงหน้า แยกส่งตามบ้าน/สำนักงาน ย่างสดใหม่ ไม่ต้องยืนรอคิว!</p>
-<a href="#order-section" class="btn btn-brand btn-lg px-4 py-2 rounded-pill shadow"><i class="bi bi-cart-plus me-1"></i>สั่งอาหารล่วงหน้า</a>
+<div class="d-flex justify-content-center gap-2 flex-wrap">
+    <a href="#order-section" class="btn btn-brand btn-lg px-4 py-2 rounded-pill shadow"><i class="bi bi-cart-plus me-1"></i>สั่งอาหารล่วงหน้า</a>
+    <a href="#status-section" class="btn btn-outline-light btn-lg px-4 py-2 rounded-pill"><i class="bi bi-truck me-1"></i>เช็กสถานะส่ง</a>
+</div>
 </div></section>
 
 <div class="container mt-4" id="menu-section">
@@ -68,12 +74,12 @@ body{font-family:'Kanit',sans-serif;background:var(--brand-bg);color:#222}
 
 <div class="col-md-6"><label class="fw-bold small text-danger">เวลานัดรับ (เริ่ม 08:00)</label><input type="time" class="form-control" id="pickupTime" value="08:00" required></div>
 <div class="col-md-6"><label class="fw-bold small">จุดรับสินค้า</label>
+<!-- แก้ไขชื่อสำนักงานได้ตรงนี้ (ต้องแก้ให้ตรงกันทั้งใน value="..." และข้อความตรงกลาง) -->
 <select class="form-select" id="officeLocation">
+<option value="สำนักงาน 1">สำนักงาน 1</option>
+<option value="สำนักงาน 2">สำนักงาน 2</option>
+<option value="สำนักงาน 3">สำนักงาน 3</option>
 <option value="จัดส่งตามที่อยู่ (หมู่บ้าน / บ้านเลขที่)">จัดส่งตามที่อยู่ (หมู่บ้าน / บ้านเลขที่)</option>
-<option value="สำนักงาน 1">ธนาคาร ธ.ก.ส (สาขาเกษตร) 1</option>
-<option value="สำนักงาน 2">กรมประมง2</option>
-<option value="สำนักงาน 3">กรมอุทยาน 3</option>
-<option value="สำนักงาน 3">ระบุเอง 4</option>
 <option value="มารับเองที่หน้าร้าน (LP Mansion พหล 44)">มารับเองที่หน้าร้าน (LP Mansion พหล 44)</option>
 </select></div>
 
@@ -96,11 +102,42 @@ body{font-family:'Kanit',sans-serif;background:var(--brand-bg);color:#222}
 </div>
 
 <div class="col-12">
-<button type="submit" class="btn btn-success btn-lg w-100 py-2 rounded-pill fw-bold"><i class="bi bi-line me-2"></i>สั่งซื้อ & ส่งออเดอร์เข้า LINE ร้าน</button>
-<div class="text-center mt-2"><small class="text-muted"><i class="bi bi-check-circle text-success me-1"></i>กดปุ่มแล้วระบบจะนำข้อความออเดอร์ไปหยอดใส่ช่องพิมพ์ LINE ร้านให้อัตโนมัติ</small></div>
+<button type="submit" id="submitBtn" class="btn btn-success btn-lg w-100 py-2 rounded-pill fw-bold"><i class="bi bi-line me-2"></i>สั่งซื้อ & ส่งออเดอร์เข้า LINE ร้าน</button>
+<div class="text-center mt-2"><small class="text-muted"><i class="bi bi-check-circle text-success me-1"></i>ระบบจะบันทึกออเดอร์และนำข้อความไปหยอดใส่ช่องพิมพ์ LINE ร้านให้อัตโนมัติ</small></div>
 </div>
 </div>
 </form>
+</div>
+</section>
+
+<!-- ส่วนเช็กสถานะการจัดส่ง -->
+<section class="container mt-4" id="status-section">
+<div class="status-card p-3 p-md-4">
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <span class="badge bg-success px-3 py-1 rounded-pill mb-1">Live Tracking</span>
+        <h4 class="fw-bold mb-0"><i class="bi bi-truck text-success me-2"></i>เช็กสถานะการจัดส่ง</h4>
+    </div>
+    <button type="button" class="btn btn-outline-success btn-sm rounded-pill" onclick="loadDeliveryStatus()"><i class="bi bi-arrow-clockwise me-1"></i>รีเฟรช</button>
+</div>
+
+<!-- 1. ค้นหาออเดอร์รายบุคคล -->
+<div class="bg-light p-3 rounded-3 border mb-3">
+    <label class="fw-bold small mb-1">ค้นหาออเดอร์ของคุณ (กรอกเบอร์โทร หรือ ชื่อผู้สั่ง)</label>
+    <div class="input-group">
+        <input type="text" class="form-control" id="searchQuery" placeholder="เช่น 0812345678 หรือ พี่เมย์">
+        <button class="btn btn-success fw-bold px-3" type="button" onclick="searchOrderStatus()"><i class="bi bi-search me-1"></i>ค้นหา</button>
+    </div>
+    <div id="orderSearchResult" class="mt-2"></div>
+</div>
+
+<!-- 2. สถานะรอบจัดส่งรวมรายจุดรับสินค้า -->
+<div>
+    <h6 class="fw-bold small text-muted mb-2"><i class="bi bi-geo-alt-fill text-danger me-1"></i>สถานะรอบจัดส่งตามจุดรับสินค้าวันนี้</h6>
+    <div id="locationStatusList" class="row g-2">
+        <div class="col-12 text-center text-muted small py-2">กำลังโหลดสถานะรอบจัดส่ง...</div>
+    </div>
+</div>
 </div>
 </section>
 
@@ -125,13 +162,15 @@ body{font-family:'Kanit',sans-serif;background:var(--brand-bg);color:#222}
 <script>
 const LINE_ID = '@958qxlao';
 
+// ⚠️ นำลิงก์ Web App URL จาก Google Apps Script มาวางในเครื่องหมายคำพูดด้านล่างนี้
+const SCRIPT_URL = '';
+
 function parseNoteItems(noteText) {
     let notePork = 0, noteRice = 0, noteSet = 0;
     if (!noteText || noteText.trim() === '') {
         return { notePork, noteRice, noteSet };
     }
 
-    // แยกรายการแต่ละคนด้วยขึ้นบรรทัดใหม่ หรือเครื่องหมาย //
     const segments = noteText.split(/\r?\n|\/\/+/);
     segments.forEach(rawSeg => {
         const seg = rawSeg.trim();
@@ -157,7 +196,6 @@ function parseNoteItems(noteText) {
             if (num) lineSet += parseInt(num[1]) || 0;
         });
 
-        // ตรวจสอบตัวคูณท้ายรายการ เช่น "หมู 5 เหนียว 1 2 ชุด" หรือ "x2"
         let multiplier = 1;
         if (linePork > 0 || lineRice > 0) {
             const multMatch = seg.match(/(?:(\d+)\s*ชุด(?!รวม)|[xX*×]\s*(\d+))/);
@@ -166,7 +204,6 @@ function parseNoteItems(noteText) {
                 if (mVal > 1) multiplier = mVal;
             }
         } else if (lineSet === 0) {
-            // กรณีไม่ได้ระบุหมู/เหนียว แต่สั่งเป็นชุดรวม เช่น "ชุด 2" หรือ "2 ชุด"
             const setOnly = seg.match(/(?:ชุด\s*[:=-]?\s*(\d+)|(\d+)\s*ชุด)/);
             if (setOnly) {
                 lineSet += parseInt(setOnly[1] || setOnly[2]) || 0;
@@ -212,8 +249,102 @@ function calcTotal() {
     return { total, totalPork, totalRice, totalSet, notePork, noteRice, noteSet };
 }
 
+function getStatusBadge(status) {
+    if (status.includes('สำเร็จ') || status.includes('ถึงแล้ว')) {
+        return `<span class="badge bg-success">${status}</span>`;
+    }
+    if (status.includes('ส่ง') || status.includes('เดินทาง')) {
+        return `<span class="badge bg-primary">${status}</span>`;
+    }
+    if (status.includes('ย่าง') || status.includes('เตรียม') || status.includes('แพ็ค')) {
+        return `<span class="badge bg-warning text-dark">${status}</span>`;
+    }
+    if (status.includes('ยกเลิก')) {
+        return `<span class="badge bg-danger">${status}</span>`;
+    }
+    return `<span class="badge bg-secondary">${status}</span>`;
+}
+
+function loadDeliveryStatus() {
+    const locContainer = document.getElementById('locationStatusList');
+    if (!SCRIPT_URL) {
+        locContainer.innerHTML = `<div class="col-12 text-muted small">ยังไม่ได้เชื่อมต่อ Google Sheets (แสดงสถานะหลังใส่ลิงก์ SCRIPT_URL)</div>`;
+        return;
+    }
+
+    fetch(SCRIPT_URL)
+        .then(res => res.json())
+        .then(data => {
+            if (data.locations && data.locations.length > 0) {
+                locContainer.innerHTML = data.locations.map(loc => `
+                    <div class="col-md-6">
+                        <div class="loc-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-bold small">${loc.name}</div>
+                                <small class="text-muted" style="font-size:11px;">${loc.note || ''} ${loc.updatedAt ? '(อัปเดต ' + loc.updatedAt + ' น.)' : ''}</small>
+                            </div>
+                            <div>${getStatusBadge(loc.status)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                locContainer.innerHTML = `<div class="col-12 text-muted small">ยังไม่มีข้อมูลรอบจัดส่งวันนี้</div>`;
+            }
+        })
+        .catch(() => {
+            locContainer.innerHTML = `<div class="col-12 text-danger small">ไม่สามารถโหลดสถานะได้ กรุณากดรีเฟรชอีกครั้ง</div>`;
+        });
+}
+
+function searchOrderStatus() {
+    const q = document.getElementById('searchQuery').value.trim();
+    const resBox = document.getElementById('orderSearchResult');
+    if (!SCRIPT_URL) {
+        resBox.innerHTML = `<div class="alert alert-warning py-2 small mb-0">กรุณาเชื่อมต่อลิงก์ SCRIPT_URL ก่อนใช้งานค้นหาสถานะครับ</div>`;
+        return;
+    }
+    if (q.length < 2) {
+        resBox.innerHTML = `<div class="text-danger small">กรุณากรอกเบอร์โทรศัพท์หรือชื่ออย่างน้อย 2 ตัวอักษรครับ</div>`;
+        return;
+    }
+
+    resBox.innerHTML = `<div class="text-muted small py-1">กำลังค้นหาออเดอร์...</div>`;
+    fetch(`${SCRIPT_URL}?q=${encodeURIComponent(q)}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.orders && data.orders.length > 0) {
+                resBox.innerHTML = data.orders.map(o => {
+                    let items = [];
+                    if (o.pork > 0) items.push(`หมู ${o.pork} ไม้`);
+                    if (o.rice > 0) items.push(`เหนียว ${o.rice} ห่อ`);
+                    if (o.set > 0) items.push(`ชุดรวม ${o.set} ชุด`);
+                    return `
+                        <div class="bg-white p-2 rounded border mt-2">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold small text-brand-red">${o.orderId} • คุณ${o.name}</span>
+                                ${getStatusBadge(o.status)}
+                            </div>
+                            <div class="small text-muted mt-1">
+                                <div>📍 จุดส่ง: ${o.location} ${o.address !== '-' ? '(' + o.address + ')' : ''} | ⏰ ${o.pickupTime} น.</div>
+                                <div>📦 รายการ: ${items.join(', ') || 'ตามรายการแยกถุง'} — <strong>${o.total.toLocaleString()} บาท</strong></div>
+                                ${o.shopNote ? `<div class="text-primary mt-1">💬 ร้านแจ้ง: ${o.shopNote}</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                resBox.innerHTML = `<div class="text-muted small py-1">ไม่พบออเดอร์ที่ตรงกับ "${q}"</div>`;
+            }
+        })
+        .catch(() => {
+            resBox.innerHTML = `<div class="text-danger small py-1">เกิดข้อผิดพลาดในการค้นหา กรุณาลองใหม่อีกครั้ง</div>`;
+        });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     calcTotal();
+    loadDeliveryStatus();
+
     document.querySelectorAll('.qty-input').forEach(input => {
         input.addEventListener('input', calcTotal);
         input.addEventListener('change', calcTotal);
@@ -226,6 +357,15 @@ document.addEventListener('DOMContentLoaded', function() {
         noteEl.addEventListener('keyup', calcTotal);
         noteEl.addEventListener('compositionend', calcTotal);
         noteEl.addEventListener('blur', calcTotal);
+    }
+    const searchInput = document.getElementById('searchQuery');
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                searchOrderStatus();
+            }
+        });
     }
 });
 
@@ -277,7 +417,43 @@ document.getElementById('preorderForm').addEventListener('submit', function(e) {
     txt += totalVal > 0 ? `💰 ราคารวม: ${totalVal.toLocaleString()} บาท` : `💰 ราคารวม: รอร้านสรุปยอดตามรายการแยกถุง`;
 
     fallbackCopy(txt);
-    window.location.href = `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(txt)}`;
+
+    const lineUrl = `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(txt)}`;
+
+    if (SCRIPT_URL) {
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>กำลังบันทึกออเดอร์...';
+
+        const payload = {
+            name: n,
+            phone: p,
+            location: lc,
+            address: addr,
+            pickupTime: tm,
+            pork: summary.totalPork,
+            rice: summary.totalRice,
+            set: summary.totalSet,
+            total: totalVal,
+            note: rawNote
+        };
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+        }).finally(() => {
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-line me-2"></i>สั่งซื้อ & ส่งออเดอร์เข้า LINE ร้าน';
+                window.location.href = lineUrl;
+            }, 350);
+        });
+    } else {
+        window.location.href = lineUrl;
+    }
 });
 </script>
 </body>
